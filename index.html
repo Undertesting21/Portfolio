@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Anthony | Web Developer</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all .8s ease;
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg,#10b981,#06b6d4);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%,100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .glow:hover {
+            box-shadow: 0 20px 40px rgba(16,185,129,.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full backdrop-blur-lg bg-slate-950/80 border-b border-slate-800 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <h1 class="font-bold text-xl gradient-text">
+                Portfolio
+            </h1>
+
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="hover:text-emerald-400 transition">About</a>
+                <a href="#skills" class="hover:text-emerald-400 transition">Skills</a>
+                <a href="#projects" class="hover:text-emerald-400 transition">Projects</a>
+                <a href="#contact" class="hover:text-emerald-400 transition">Contact</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center">
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+            <div>
+                <p class="text-emerald-400 font-medium mb-4">
+                    Hello, I'm
+                </p>
+
+                <h1 class="text-4xl md:text-6xl font-black leading-tight whitespace-nowrap">
+                    <span>Mark Anthony Palay</span>
+                </h1>
+
+                <h2 class="text-2xl md:text-3xl mt-4 text-slate-300">
+                    <span id="typing"></span>
+                </h2>
+
+                <p class="mt-6 text-slate-400 leading-relaxed max-w-xl">
+                    Web Developer passionate about building responsive and
+                    user-friendly web applications. Experienced in Laravel,
+                    Livewire, Tailwind CSS, Alpine.js, MySQL, and modern
+                    frontend development practices.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-4">
+
+                    <a href="resume.pdf"
+                    download
+                    class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-semibold transition">
+                        Download Resume
+                    </a>
+
+                    <a href="#projects"
+                    class="px-6 py-3 border border-slate-700 hover:border-emerald-500 rounded-lg transition">
+                        View Projects
+                    </a>
+
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-4 text-slate-400">
+
+                    <span>📧 your-email@gmail.com</span>
+                    <span>📱 +63 XXX XXX XXXX</span>
+
+                </div>
+
+                <div class="mt-4 flex gap-6">
+
+                    <a href="#" class="hover:text-emerald-400 transition">
+                        GitHub
+                    </a>
+
+                    <a href="#" class="hover:text-emerald-400 transition">
+                        LinkedIn
+                    </a>
+
+                    <a href="#" class="hover:text-emerald-400 transition">
+                        Facebook
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div class="floating">
+
+                    <div class="w-80 h-80 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 p-1">
+
+                        <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
+                       
+                            <img src="assets/images/mark_palay.jpg"
+                                alt="Profile Picture"
+                                class="w-[85%] h-[85%] object-cover rounded-full border-4 border-slate-800 shadow-xl">
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 fade-up">
+
+        <div class="max-w-6xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-10">
+                About Me
+            </h2>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8">
+
+                <p class="text-slate-300 leading-relaxed text-lg">
+                    I am a web developer focused on creating efficient and
+                    scalable web applications. My expertise includes building
+                    full-stack systems using Laravel, Livewire, Tailwind CSS,
+                    Alpine.js, and MySQL. I enjoy developing solutions that
+                    streamline workflows, improve user experience, and solve
+                    real-world problems through technology.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="experience" class="py-24 fade-up">
+
+        <div class="max-w-6xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-10">
+                Experience
+            </h2>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8">
+
+                <div class="flex flex-col md:flex-row md:justify-between gap-4">
+
+                    <div>
+
+                        <h3 class="text-2xl font-semibold">
+                            Web Developer Intern
+                        </h3>
+
+                        <p class="text-emerald-400">
+                            AMSIC Integrated School
+                        </p>
+
+                    </div>
+
+                    <span class="text-slate-400">
+                        OJT / Internship
+                    </span>
+
+                </div>
+
+                <ul class="mt-6 space-y-3 text-slate-300">
+
+                    <li>• Developed the AMSIC Integrated School Portal.</li>
+
+                    <li>• Digitized SF10 request processing and records management.</li>
+
+                    <li>• Implemented authentication and role-based access control.</li>
+
+                    <li>• Assisted with IT-related and administrative tasks.</li>
+
+                    <li>• Conducted testing, maintenance, and system improvements.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24 bg-slate-900 fade-up">
+
+        <div class="max-w-6xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-10">
+                Skills
+            </h2>
+
+            <div class="space-y-6">
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span>HTML</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="h-3 bg-slate-700 rounded-full">
+                        <div class="skill-bar h-3 bg-orange-500 rounded-full w-0"
+                            data-width="95%">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span>Tailwind CSS</span>
+                        <span>92%</span>
+                    </div>
+                    <div class="h-3 bg-slate-700 rounded-full">
+                        <div class="skill-bar h-3 bg-cyan-500 rounded-full w-0"
+                            data-width="92%">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span>Alpine.js</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="h-3 bg-slate-700 rounded-full">
+                        <div class="skill-bar h-3 bg-green-500 rounded-full w-0"
+                            data-width="85%">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span>Laravel</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="h-3 bg-slate-700 rounded-full">
+                        <div class="skill-bar h-3 bg-red-500 rounded-full w-0"
+                            data-width="95%">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span>Livewire</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="h-3 bg-slate-700 rounded-full">
+                        <div class="skill-bar h-3 bg-purple-500 rounded-full w-0"
+                            data-width="90%">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <span>MySQL</span>
+                        <span>88%</span>
+                    </div>
+                    <div class="h-3 bg-slate-700 rounded-full">
+                        <div class="skill-bar h-3 bg-blue-500 rounded-full w-0"
+                            data-width="88%">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-24 fade-up">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-12">
+                Projects
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+
+                <div class="glow bg-slate-900 border border-slate-800 rounded-2xl p-6 transition">
+
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="assets/images/amsic-logo.png"
+                            class="w-10 h-10 rounded-lg bg-white p-1"
+                            alt="AMSIC Logo">
+
+                        <h3 class="text-xl font-bold">
+                            AMSIC Integrated School Portal
+                        </h3>
+                    </div>
+
+                    <p class="text-slate-400 mb-4">
+                        A web-based school portal developed during my internship
+                        at AMSIC Integrated School. The system digitizes school
+                        processes and SF10 management while providing role-based
+                        access for administrators, clerks, and students.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            Laravel
+                        </span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            Livewire
+                        </span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            Tailwind CSS
+                        </span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            MySQL
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="glow bg-slate-900 border border-slate-800 rounded-2xl p-6 transition">
+
+                    <div class="flex items-center gap-3 mb-3">
+                        <img src="assets/images/cca-logo.png"
+                            class="w-10 h-10 rounded-lg bg-white p-1"
+                            alt="CCA Logo">
+
+                        <h3 class="text-xl font-bold">
+                            CCA Asset Management System
+                        </h3>
+                    </div>
+
+                    <p class="text-slate-400 mb-4">
+                        An asset management platform designed to track,
+                        monitor, and manage organizational assets. Features
+                        include asset records, status tracking, reporting,
+                        and administrative controls.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            Laravel
+                        </span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            Livewire
+                        </span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            Alpine.js
+                        </span>
+                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
+                            MySQL
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="interests" class="py-24 fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-10">
+                Interests
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="text-3xl mb-3">♟️</div>
+                    <h3 class="font-semibold text-lg">Chess</h3>
+                    <p class="text-slate-400 mt-2">
+                        I enjoy playing chess to improve my strategic thinking and problem-solving skills.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="text-3xl mb-3">💻</div>
+                    <h3 class="font-semibold text-lg">Coding</h3>
+                    <p class="text-slate-400 mt-2">
+                        Passionate about building web applications and exploring new technologies.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="text-3xl mb-3">🎮</div>
+                    <h3 class="font-semibold text-lg">Gaming</h3>
+                    <p class="text-slate-400 mt-2">
+                        Casual gaming helps me relax and improve reaction and decision-making skills.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-24 bg-slate-900 fade-up">
+
+        <div class="max-w-6xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-10">
+                Education
+            </h2>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-8">
+
+                <h3 class="text-2xl font-semibold">
+                    Bachelor of Science in Information Technology
+                </h3>
+
+                <p class="text-slate-400 mt-2">
+                    Your College Name
+                </p>
+
+                <p class="text-slate-500 mt-1">
+                    2022 - 2026
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 bg-slate-900 fade-up">
+
+        <div class="max-w-5xl mx-auto px-6">
+
+            <h2 class="text-4xl font-bold mb-10 text-center">
+                Contact Information
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
+                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
+                        Email
+                    </h3>
+                    <p class="text-slate-300 mt-2">your-email@gmail.com</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
+                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
+                        Phone
+                    </h3>
+                    <p class="text-slate-300 mt-2">+63 XXX XXX XXXX</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
+                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
+                        GitHub
+                    </h3>
+                    <p class="text-slate-300 mt-2">github.com/yourusername</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
+                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
+                        LinkedIn
+                    </h3>
+                    <p class="text-slate-300 mt-2">linkedin.com/in/yourprofile</p>
+                </div>
+
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 md:col-span-2">
+                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
+                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
+                        Facebook
+                    </h3>
+                    <p class="text-slate-300 mt-2">facebook.com/yourprofile</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+       
+        const texts = [
+            "Web Developer",
+            "Laravel Developer",
+            "Livewire Developer",
+            "Full Stack Developer",
+            "Problem Solver"
+        ];
+
+        let count = 0;
+        let index = 0;
+        let currentText = "";
+        let letter = "";
+
+        function type() {
+
+            if (count === texts.length) {
+                count = 0;
+            }
+
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+
+            document.getElementById("typing").textContent = letter;
+
+            if (letter.length === currentText.length) {
+                setTimeout(() => {
+                    index = 0;
+                    count++;
+                }, 1500);
+            }
+
+            setTimeout(type, 120);
+        }
+
+        type();
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+
+            });
+
+        });
+
+        document.querySelectorAll(".fade-up").forEach(el => {
+            observer.observe(el);
+        });
+
+        const skillsObserver = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    document.querySelectorAll(".skill-bar").forEach(bar => {
+
+                        bar.style.transition = "width 1.5s ease";
+                        bar.style.width = bar.dataset.width;
+
+                    });
+
+                }
+
+            });
+
+        });
+
+        skillsObserver.observe(document.querySelector("#skills"));
+    </script>
+
+</body>
+</html>
