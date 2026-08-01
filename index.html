@@ -1,610 +1,605 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-pt-20">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mark Anthony | Web Developer</title>
-
+    <title>Mark Anthony Palay | Web Developer</title>
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        .fade-up {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all .8s ease;
-        }
-
-        .fade-up.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg,#10b981,#06b6d4);
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        .floating {
-            animation: floating 4s ease-in-out infinite;
-        }
-
-        @keyframes floating {
-            0%,100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .glow:hover {
-            box-shadow: 0 20px 40px rgba(16,185,129,.3);
-        }
-    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-white">
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
 
-    <!-- Navbar -->
-    <nav class="fixed top-0 w-full backdrop-blur-lg bg-slate-950/80 border-b border-slate-800 z-50">
+    <nav class="fixed top-0 w-full backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80 z-50">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
-            <h1 class="font-bold text-xl gradient-text">
-                Portfolio
-            </h1>
+            <a href="#" class="font-bold text-xl tracking-tight gradient-text">
+                &lt;MarkAnthony /&gt;
+            </a>
 
-            <div class="hidden md:flex gap-8">
+           
+            <div class="hidden md:flex gap-8 items-center font-medium text-slate-300 text-sm">
                 <a href="#about" class="hover:text-emerald-400 transition">About</a>
+                <a href="#experience" class="hover:text-emerald-400 transition">Experience</a>
                 <a href="#skills" class="hover:text-emerald-400 transition">Skills</a>
                 <a href="#projects" class="hover:text-emerald-400 transition">Projects</a>
                 <a href="#contact" class="hover:text-emerald-400 transition">Contact</a>
             </div>
 
+           
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-emerald-400 focus:outline-none" aria-label="Toggle Menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+      
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 flex flex-col gap-4 text-slate-300">
+            <a href="#about" class="mobile-link hover:text-emerald-400">About</a>
+            <a href="#experience" class="mobile-link hover:text-emerald-400">Experience</a>
+            <a href="#skills" class="mobile-link hover:text-emerald-400">Skills</a>
+            <a href="#projects" class="mobile-link hover:text-emerald-400">Projects</a>
+            <a href="#contact" class="mobile-link hover:text-emerald-400">Contact</a>
         </div>
     </nav>
 
-    <!-- Hero -->
-    <section class="min-h-screen flex items-center">
+    
+    <section class="min-h-screen flex items-center pt-24 pb-12 overflow-hidden bg-slate-950 text-slate-100">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-12 items-center w-full relative">
 
-        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+         
+            <div class="md:col-span-7 z-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Available for New Opportunities
+                </div>
 
-            <div>
-                <p class="text-emerald-400 font-medium mb-4">
-                    Hello, I'm
-                </p>
-
-                <h1 class="text-4xl md:text-6xl font-black leading-tight whitespace-nowrap">
-                    <span>Mark Anthony Palay</span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Hi, I'm <br class="hidden sm:inline" />
+                    <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Mark Anthony Palay</span>
                 </h1>
 
-                <h2 class="text-2xl md:text-3xl mt-4 text-slate-300">
-                    <span id="typing"></span>
+                <h2 class="text-2xl sm:text-3xl mt-3 font-semibold text-slate-300 h-10 flex items-center">
+                    <span id="typing">Full-stack Developer</span><span class="animate-pulse text-emerald-400">|</span>
                 </h2>
 
-                <p class="mt-6 text-slate-400 leading-relaxed max-w-xl">
-                    Web Developer passionate about building responsive and
-                    user-friendly web applications. Experienced in Laravel,
-                    Livewire, Tailwind CSS, Alpine.js, MySQL, and modern
-                    frontend development practices.
+                <p class="mt-6 text-slate-400 leading-relaxed max-w-xl text-base sm:text-lg">
+                    Full-stack Web Developer specializing in building scalable, user-centric web applications using
+                    <strong class="text-slate-200">Laravel</strong>, <strong class="text-slate-200">Livewire</strong>,
+                    <strong class="text-slate-200">Tailwind CSS</strong>, and <strong class="text-slate-200">MySQL</strong>.
                 </p>
 
-                <div class="mt-8 flex flex-wrap gap-4">
-
-                    <a href="resume.pdf"
-                    download
-                    class="px-6 py-3 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-semibold transition">
-                        Download Resume
+                
+                <div class="mt-8 flex flex-wrap gap-4 items-center">
+                 
+                    <a href="https://drive.google.com/drive/folders/1y_t7LsdNM3bBBlTDMvtxHsPD5qfhBH05?usp=sharing"
+                    target="_blank" rel="noopener noreferrer"
+                    class="px-6 py-3 bg-emerald-500 hover:bg-gradient-to-r hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold rounded-xl transition-all duration-300 hover:scale-105 shadow-lg shadow-emerald-500/20 hover:shadow-cyan-500/40 flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download Resume
                     </a>
 
-                    <a href="#projects"
-                    class="px-6 py-3 border border-slate-700 hover:border-emerald-500 rounded-lg transition">
-                        View Projects
+                   
+                    <a href="#projects" 
+                    class="group relative p-[1px] rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-emerald-500/20">
+                        
+                        <div class="absolute inset-0 rounded-xl bg-slate-700 group-hover:bg-gradient-to-r group-hover:from-emerald-400 group-hover:to-cyan-400 transition-all duration-300"></div>
+                        
+                       
+                        <div class="relative px-6 py-3 rounded-[11px] bg-slate-950 group-hover:bg-slate-900/90 text-slate-200 group-hover:text-white font-medium flex items-center gap-2 transition-all duration-300">
+                            View Projects 
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-400 group-hover:translate-x-1 transition-transform duration-300"></i>
+                        </div>
                     </a>
-
                 </div>
 
-                <div class="mt-8 flex flex-wrap gap-4 text-slate-400">
-
-                    <span>📧 your-email@gmail.com</span>
-                    <span>📱 +63 XXX XXX XXXX</span>
-
-                </div>
-
-                <div class="mt-4 flex gap-6">
-
-                    <a href="#" class="hover:text-emerald-400 transition">
-                        GitHub
+                <div class="mt-10 pt-8 border-t border-slate-800/80 flex flex-wrap gap-6 items-center text-slate-400 text-sm">
+                    <a href="https://github.com/yourusername" target="_blank" class="hover:text-emerald-400 transition flex items-center gap-2">
+                        <i class="fa-brands fa-github text-lg"></i> GitHub
                     </a>
-
-                    <a href="#" class="hover:text-emerald-400 transition">
-                        LinkedIn
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" class="hover:text-emerald-400 transition flex items-center gap-2">
+                        <i class="fa-brands fa-linkedin text-lg"></i> LinkedIn
                     </a>
-
-                    <a href="#" class="hover:text-emerald-400 transition">
-                        Facebook
+                    <a href="mailto:your-email@gmail.com" class="hover:text-emerald-400 transition flex items-center gap-2">
+                        <i class="fa-solid fa-envelope text-lg"></i> Email
                     </a>
-
                 </div>
             </div>
 
-            <div class="flex justify-center">
-                <div class="floating">
+          
+            <div class="md:col-span-5 flex justify-center items-center relative min-h-[350px] sm:min-h-[420px] overflow-hidden">
+                
+               
+                <canvas id="matrixCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
 
-                    <div class="w-80 h-80 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 p-1">
-
-                        <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
+              
+                <div class="relative group z-10">
+                    <div class="animate-float relative">
                        
-                            <img src="assets/images/mark_palay.jpg"
-                                alt="Profile Picture"
-                                class="w-[85%] h-[85%] object-cover rounded-full border-4 border-slate-800 shadow-xl">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-emerald-600 to-cyan-600 rounded-full blur-lg opacity-25 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        
+                       
+                        <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1 bg-slate-800/80 border border-emerald-500/30 shadow-xl">
+                            <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden border-2 border-slate-900">
+                                <img src="assets/images/mark_palay.jpg"
+                                    alt="Mark Anthony Palay"
+                                    class="w-full h-full object-cover filter brightness-90 contrast-90 opacity-90 transition-all duration-300 group-hover:brightness-100 group-hover:opacity-100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+        </div>
+
+    </section>
+
+    
+    <section class="py-8 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4">
+                <p class="text-3xl font-extrabold text-emerald-400">BSIS</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Information Systems Major</p>
+            </div>
+            <div class="p-4">
+                <p class="text-3xl font-extrabold text-emerald-400">2+</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Major Web Systems Built</p>
+            </div>
+            <div class="p-4">
+                <p class="text-3xl font-extrabold text-emerald-400">Laravel</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Core Stack Focus</p>
+            </div>
+            <div class="p-4">
+                <p class="text-3xl font-extrabold text-emerald-400">100%</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Dedicated Problem Solver</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="about" class="py-24 fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-8 flex items-center gap-3">
+                <span class="text-emerald-400 font-mono text-xl">01.</span> About Me
+            </h2>
+
+            <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-8 leading-relaxed text-slate-300 text-lg">
+                <p class="mb-4">
+                    I am a web developer with a strong focus on building efficient, secure, and scalable web applications.
+                    My primary technical stack includes <strong class="text-emerald-400">Laravel</strong>, <strong class="text-emerald-400">Livewire</strong>, 
+                    <strong class="text-emerald-400">Tailwind CSS</strong>, <strong class="text-emerald-400">Alpine.js</strong>, and <strong class="text-emerald-400">MySQL</strong>.
+                </p>
+                <p>
+                    I specialize in digitizing traditional manual workflows—such as record requests and asset tracking systems—turning complex manual processes into streamlined, user-friendly digital solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="experience" class="py-24 bg-slate-900/40 fade-up">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 flex items-center gap-3">
+                <span class="text-emerald-400 font-mono text-xl">02.</span> Experience
+            </h2>
+
+            <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    
+                    
+                    <div class="lg:col-span-4 flex items-center justify-center p-4">
+                        <img src="assets/images/ais_logo.png" 
+                            alt="AMSIC Integrated School Logo" 
+                            class="w-full max-w-[200px] h-auto object-contain drop-shadow-xl" 
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden flex-col items-center justify-center text-slate-500 py-6">
+                            <i class="fa-solid fa-graduation-cap text-5xl text-emerald-400 mb-2"></i>
+                            <span class="text-xs font-mono">AMSIC LOGO</span>
+                        </div>
+                    </div>
+
+                  
+                    <div class="lg:col-span-8 flex flex-col justify-center">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-100">Web Developer Intern</h3>
+                                <p class="text-emerald-400 font-medium text-lg">AMSIC Integrated School</p>
+                            </div>
+                            <span class="text-xs sm:text-sm font-mono px-3 py-1 bg-slate-800 text-slate-300 rounded-full w-fit">
+                                OJT / Internship
+                            </span>
                         </div>
 
+                        <ul class="space-y-3 text-slate-300 text-base">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-lg shrink-0 mt-0.5"></i>
+                                <span>Developed the <strong>AMSIC Integrated School Portal</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-lg shrink-0 mt-0.5"></i>
+                                <span>Innovated paper-based SF10 record processing into a fully digitized workflow, accelerating request handling speed and improving data accuracy.</span>
+                            </li>
+                        </ul>
                     </div>
 
                 </div>
             </div>
-
         </div>
-
     </section>
 
-    <!-- About -->
-    <section id="about" class="py-24 fade-up">
 
+   
+    <section id="skills" class="py-24 fade-up">
         <div class="max-w-6xl mx-auto px-6">
-
-            <h2 class="text-4xl font-bold mb-10">
-                About Me
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 flex items-center gap-3">
+                <span class="text-emerald-400 font-mono text-xl">03.</span> Technical Skills
             </h2>
 
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8">
+           
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                
+              
+                <div class="md:col-span-7 glow-card bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-6">
 
-                <p class="text-slate-300 leading-relaxed text-lg">
-                    I am a web developer focused on creating efficient and
-                    scalable web applications. My expertise includes building
-                    full-stack systems using Laravel, Livewire, Tailwind CSS,
-                    Alpine.js, and MySQL. I enjoy developing solutions that
-                    streamline workflows, improve user experience, and solve
-                    real-world problems through technology.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section id="experience" class="py-24 fade-up">
-
-        <div class="max-w-6xl mx-auto px-6">
-
-            <h2 class="text-4xl font-bold mb-10">
-                Experience
-            </h2>
-
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8">
-
-                <div class="flex flex-col md:flex-row md:justify-between gap-4">
-
+                   
                     <div>
+                        <div class="flex justify-between mb-2 font-medium">
+                            <div class="flex items-center gap-3">
+                               
+                                <img src="assets/images/laravel.png" alt="Laravel logo" class="w-7 h-7 object-contain" />
+                                <span class="text-lg">Laravel</span>
+                            </div>
+                            <span class="text-emerald-400">95%</span>
+                        </div>
+                        <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-red-500 rounded-full w-0" data-width="95%"></div>
+                        </div>
+                    </div>
 
-                        <h3 class="text-2xl font-semibold">
-                            Web Developer Intern
-                        </h3>
+                 
+                    <div>
+                        <div class="flex justify-between mb-2 font-medium">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/images/tailwind.png" alt="Tailwind CSS logo" class="w-7 h-7 object-contain" />
+                                <span class="text-lg">Tailwind CSS</span>
+                            </div>
+                            <span class="text-emerald-400">92%</span>
+                        </div>
+                        <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-cyan-400 rounded-full w-0" data-width="92%"></div>
+                        </div>
+                    </div>
 
-                        <p class="text-emerald-400">
-                            AMSIC Integrated School
+                   
+                    <div>
+                        <div class="flex justify-between mb-2 font-medium">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/images/livewire.png" alt="Livewire logo" class="w-7 h-7 object-contain" />
+                                <span class="text-lg">Livewire</span>
+                            </div>
+                            <span class="text-emerald-400">90%</span>
+                        </div>
+                        <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-pink-500 rounded-full w-0" data-width="90%"></div>
+                        </div>
+                    </div>
+
+                  
+                    <div>
+                        <div class="flex justify-between mb-2 font-medium">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/images/mysql.png" alt="MySQL logo" class="w-7 h-7 object-contain" />
+                                <span class="text-lg">MySQL</span>
+                            </div>
+                            <span class="text-emerald-400">88%</span>
+                        </div>
+                        <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-blue-500 rounded-full w-0" data-width="88%"></div>
+                        </div>
+                    </div>
+
+                  
+                    <div>
+                        <div class="flex justify-between mb-2 font-medium">
+                            <div class="flex items-center gap-3">
+                                <img src="assets/images/alpine.png" alt="Alpine.js logo" class="w-7 h-7 object-contain" />
+                                <span class="text-lg">Alpine.js</span>
+                            </div>
+                            <span class="text-emerald-400">85%</span>
+                        </div>
+                        <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="skill-bar h-full bg-emerald-400 rounded-full w-0" data-width="85%"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+              
+                <div class="md:col-span-5 glow-card bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Core Competencies</h3>
+                        <p class="text-slate-400 text-sm mb-6">
+                            My stack enables quick prototyping to production-ready applications with modern full-stack PHP patterns.
                         </p>
 
-                    </div>
-
-                    <span class="text-slate-400">
-                        OJT / Internship
-                    </span>
-
-                </div>
-
-                <ul class="mt-6 space-y-3 text-slate-300">
-
-                    <li>• Developed the AMSIC Integrated School Portal.</li>
-
-                    <li>• Digitized SF10 request processing and records management.</li>
-
-                    <li>• Implemented authentication and role-based access control.</li>
-
-                    <li>• Assisted with IT-related and administrative tasks.</li>
-
-                    <li>• Conducted testing, maintenance, and system improvements.</li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="py-24 bg-slate-900 fade-up">
-
-        <div class="max-w-6xl mx-auto px-6">
-
-            <h2 class="text-4xl font-bold mb-10">
-                Skills
-            </h2>
-
-            <div class="space-y-6">
-
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span>HTML</span>
-                        <span>95%</span>
-                    </div>
-                    <div class="h-3 bg-slate-700 rounded-full">
-                        <div class="skill-bar h-3 bg-orange-500 rounded-full w-0"
-                            data-width="95%">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 bg-slate-800 text-emerald-400 rounded-lg text-sm border border-slate-700">Full-Stack Development</span>
+                            <span class="px-3.5 py-1.5 bg-slate-800 text-emerald-400 rounded-lg text-sm border border-slate-700">Database Design</span>
+                            <span class="px-3.5 py-1.5 bg-slate-800 text-emerald-400 rounded-lg text-sm border border-slate-700">Web Security / Auth</span>
+                            <span class="px-3.5 py-1.5 bg-slate-800 text-emerald-400 rounded-lg text-sm border border-slate-700">Responsive UI/UX</span>
+                            <span class="px-3.5 py-1.5 bg-slate-800 text-emerald-400 rounded-lg text-sm border border-slate-700">Git & Version Control</span>
                         </div>
                     </div>
-                </div>
 
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span>Tailwind CSS</span>
-                        <span>92%</span>
-                    </div>
-                    <div class="h-3 bg-slate-700 rounded-full">
-                        <div class="skill-bar h-3 bg-cyan-500 rounded-full w-0"
-                            data-width="92%">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span>Alpine.js</span>
-                        <span>85%</span>
-                    </div>
-                    <div class="h-3 bg-slate-700 rounded-full">
-                        <div class="skill-bar h-3 bg-green-500 rounded-full w-0"
-                            data-width="85%">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span>Laravel</span>
-                        <span>95%</span>
-                    </div>
-                    <div class="h-3 bg-slate-700 rounded-full">
-                        <div class="skill-bar h-3 bg-red-500 rounded-full w-0"
-                            data-width="95%">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span>Livewire</span>
-                        <span>90%</span>
-                    </div>
-                    <div class="h-3 bg-slate-700 rounded-full">
-                        <div class="skill-bar h-3 bg-purple-500 rounded-full w-0"
-                            data-width="90%">
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <span>MySQL</span>
-                        <span>88%</span>
-                    </div>
-                    <div class="h-3 bg-slate-700 rounded-full">
-                        <div class="skill-bar h-3 bg-blue-500 rounded-full w-0"
-                            data-width="88%">
-                        </div>
+                    <div class="mt-8 pt-6 border-t border-slate-800 flex items-center gap-3 text-slate-400 text-sm">
+                        <i data-lucide="terminal" class="w-5 h-5 text-emerald-400"></i>
+                        <span>Continuously adopting new web standards & tools.</span>
                     </div>
                 </div>
 
             </div>
-
         </div>
-
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="py-24 fade-up">
-
+    
+    <section id="projects" class="py-24 bg-slate-900/40 fade-up">
         <div class="max-w-7xl mx-auto px-6">
-
-            <h2 class="text-4xl font-bold mb-12">
-                Projects
+            <h2 class="text-3xl sm:text-4xl font-bold mb-16 flex items-center gap-3">
+                <span class="text-emerald-400 font-mono text-xl">04.</span> Featured Projects
             </h2>
 
-            <div class="grid md:grid-cols-2 gap-8">
-
-                <div class="glow bg-slate-900 border border-slate-800 rounded-2xl p-6 transition">
-
-                    <div class="flex items-center gap-3 mb-3">
-                        <img src="assets/images/amsic-logo.png"
-                            class="w-10 h-10 rounded-lg bg-white p-1"
-                            alt="AMSIC Logo">
-
-                        <h3 class="text-xl font-bold">
-                            AMSIC Integrated School Portal
-                        </h3>
+            <div class="space-y-16 lg:space-y-24">
+                
+                
+                <div class="group grid lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl group-hover:border-emerald-500/50 transition-all duration-300">
+                        <div class="w-full overflow-hidden">
+                            <img src="assets/images/ais.png" 
+                                alt="AMSIC Portal Preview" 
+                                class="w-full h-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300 block"
+                                onerror="this.style.display='none';">
+                        </div>
                     </div>
 
-                    <p class="text-slate-400 mb-4">
-                        A web-based school portal developed during my internship
-                        at AMSIC Integrated School. The system digitizes school
-                        processes and SF10 management while providing role-based
-                        access for administrators, clerks, and students.
-                    </p>
+                    
+                    <div class="lg:col-span-5 flex flex-col justify-center">
+                       
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-950 p-2 border border-slate-800 flex items-center justify-center shrink-0 shadow-md">
+                                <img src="assets/images/amsic-logo.png" alt="AMSIC Logo" class="max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <i data-lucide="graduation-cap" class="w-5 h-5 text-emerald-400 hidden"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                AMSIC Integrated School Portal
+                            </h3>
+                        </div>
 
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            Laravel
-                        </span>
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            Livewire
-                        </span>
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            Tailwind CSS
-                        </span>
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            MySQL
-                        </span>
+                       
+                        <div class="p-6 rounded-2xl bg-slate-950/80 border border-slate-800/80 backdrop-blur-md shadow-xl mb-6">
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                                Web portal developed during internship at AMSIC Integrated School. Digitizes institutional workflows, automates SF10 record processing, and incorporates granular role-based access control for admins, clerks, and students.
+                            </p>
+                        </div>
+
+                        
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-emerald-400 font-medium rounded-md border border-emerald-500/30 shadow">Laravel</span>
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-emerald-400 font-medium rounded-md border border-emerald-500/30 shadow">Livewire</span>
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-emerald-400 font-medium rounded-md border border-emerald-500/30 shadow">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-emerald-400 font-medium rounded-md border border-emerald-500/30 shadow">MySQL</span>
+                        </div>
                     </div>
 
                 </div>
 
-                <div class="glow bg-slate-900 border border-slate-800 rounded-2xl p-6 transition">
+               
+                <div class="group grid lg:grid-cols-12 gap-8 items-center">
+                    
+                    
+                    <div class="lg:col-span-5 flex flex-col justify-center order-2 lg:order-1">
+                       
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-slate-950 p-2 border border-slate-800 flex items-center justify-center shrink-0 shadow-md">
+                                <img src="assets/images/cca-logo.png" alt="CCA Logo" class="max-h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <i data-lucide="boxes" class="w-5 h-5 text-cyan-400 hidden"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                                CCA Asset Management System
+                            </h3>
+                        </div>
 
-                    <div class="flex items-center gap-3 mb-3">
-                        <img src="assets/images/cca-logo.png"
-                            class="w-10 h-10 rounded-lg bg-white p-1"
-                            alt="CCA Logo">
+                       
+                        <div class="p-6 rounded-2xl bg-slate-950/80 border border-slate-800/80 backdrop-blur-md shadow-xl mb-6">
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+                                Full-featured enterprise asset tracking platform designed to log, monitor, and report organizational equipment. Features comprehensive asset history, real-time status updates, and dynamic reporting modules.
+                            </p>
+                        </div>
 
-                        <h3 class="text-xl font-bold">
-                            CCA Asset Management System
-                        </h3>
+                       
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-cyan-400 font-medium rounded-md border border-cyan-500/30 shadow">Laravel</span>
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-cyan-400 font-medium rounded-md border border-cyan-500/30 shadow">Livewire</span>
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-cyan-400 font-medium rounded-md border border-cyan-500/30 shadow">Alpine.js</span>
+                            <span class="px-3 py-1 bg-slate-950/90 text-xs font-mono text-cyan-400 font-medium rounded-md border border-cyan-500/30 shadow">MySQL</span>
+                        </div>
                     </div>
 
-                    <p class="text-slate-400 mb-4">
-                        An asset management platform designed to track,
-                        monitor, and manage organizational assets. Features
-                        include asset records, status tracking, reporting,
-                        and administrative controls.
-                    </p>
-
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            Laravel
-                        </span>
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            Livewire
-                        </span>
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            Alpine.js
-                        </span>
-                        <span class="px-3 py-1 bg-slate-800 rounded-full text-sm">
-                            MySQL
-                        </span>
+                   
+                    <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl group-hover:border-cyan-500/50 transition-all duration-300 order-1 lg:order-2">
+                        <div class="w-full overflow-hidden">
+                            <img src="assets/images/ams.png" 
+                                alt="CCA Asset Management Preview" 
+                                class="w-full h-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300 block"
+                                onerror="this.style.display='none';">
+                        </div>
                     </div>
 
                 </div>
 
             </div>
-
         </div>
-
     </section>
+
 
     <section id="interests" class="py-24 fade-up">
         <div class="max-w-6xl mx-auto px-6">
-
-            <h2 class="text-4xl font-bold mb-10">
-                Interests
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 flex items-center gap-3">
+                <span class="text-emerald-400 font-mono text-xl">05.</span> Personal Interests
             </h2>
 
-            <div class="grid md:grid-cols-3 gap-6">
-
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                    <div class="text-3xl mb-3">♟️</div>
-                    <h3 class="font-semibold text-lg">Chess</h3>
-                    <p class="text-slate-400 mt-2">
-                        I enjoy playing chess to improve my strategic thinking and problem-solving skills.
+            <div class="grid sm:grid-cols-3 gap-6">
+                <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-4">
+                        <i data-lucide="swords" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Chess</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Sharpens strategic foresight, tactical problem-solving, and adaptability under constraint.
                     </p>
                 </div>
 
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                    <div class="text-3xl mb-3">💻</div>
-                    <h3 class="font-semibold text-lg">Coding</h3>
-                    <p class="text-slate-400 mt-2">
-                        Passionate about building web applications and exploring new technologies.
+                <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4">
+                        <i data-lucide="code" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Coding</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Experimenting with modern web frameworks and developer tooling outside project work.
                     </p>
                 </div>
 
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                    <div class="text-3xl mb-3">🎮</div>
-                    <h3 class="font-semibold text-lg">Gaming</h3>
-                    <p class="text-slate-400 mt-2">
-                        Casual gaming helps me relax and improve reaction and decision-making skills.
+                <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center text-purple-400 mb-4">
+                        <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Gaming</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        A favorite hobby to relax while training fast decision-making and quick reflexes.
                     </p>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <section id="education" class="py-24 bg-slate-900 fade-up">
-
+   
+    <section id="education" class="py-24 bg-slate-900/40 fade-up">
         <div class="max-w-6xl mx-auto px-6">
-
-            <h2 class="text-4xl font-bold mb-10">
-                Education
+            <h2 class="text-3xl sm:text-4xl font-bold mb-10 flex items-center gap-3">
+                <span class="text-emerald-400 font-mono text-xl">06.</span> Education
             </h2>
 
-            <div class="bg-slate-950 border border-slate-800 rounded-3xl p-8">
+            <div class="space-y-6">
+                
+                <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
+                   
+                    <div class="flex-shrink-0 flex items-center justify-center">
+                        <img src="assets/images/ccalogo.png" alt="City College of Angeles Logo" class="h-20 w-auto object-contain" />
+                    </div>
 
-                <h3 class="text-2xl font-semibold">
-                    Bachelor of Science in Information Technology
-                </h3>
+                    
+                    <div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-100">Bachelor of Science in Information Systems</h3>
+                            <p class="text-emerald-400 font-medium mt-1">City College of Angeles</p>
+                        </div>
+                       
+                        <span class="text-sm font-mono text-slate-400 bg-slate-800 px-3 py-1 rounded-full w-fit flex-shrink-0">
+                            2022 - 2026
+                        </span>
+                    </div>
+                </div>
 
-                <p class="text-slate-400 mt-2">
-                    Your College Name
-                </p>
+    
+                <div class="glow-card bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
+                   
+                    <div class="flex-shrink-0 flex items-center justify-center">
+                        <img src="assets/images/SPCF.png" alt="Systems Plus College Foundation Logo" class="h-20 w-auto object-contain" />
+                    </div>
 
-                <p class="text-slate-500 mt-1">
-                    2022 - 2026
-                </p>
-
+                    <div class="flex-grow flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-100">Bachelor of Science in Criminology</h3>
+                            <p class="text-slate-400 font-medium mt-1">Systems Plus College Foundation</p>
+                        </div>
+                       
+                        <span class="text-sm font-mono text-slate-400 bg-slate-800 px-3 py-1 rounded-full w-fit flex-shrink-0">
+                            2018 - 2021 (Undergraduate)
+                        </span>
+                    </div>
+                </div>
             </div>
-
         </div>
-
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="py-24 bg-slate-900 fade-up">
-
+    <section id="contact" class="py-24 fade-up">
         <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl sm:text-4xl font-bold mb-4 text-center text-slate-100">Get In Touch</h2>
+            <p class="text-slate-400 text-center max-w-lg mx-auto mb-12">
+                Have a project idea, job opportunity, or just want to connect? Feel free to reach out through any of these channels!
+            </p>
 
-            <h2 class="text-4xl font-bold mb-10 text-center">
-                Contact Information
-            </h2>
+            <div class="grid sm:grid-cols-2 gap-6">
+              
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=markanthony.palay@gmail.com" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="glow-card bg-slate-900 p-6 rounded-2xl border border-slate-800 flex items-center gap-4 hover:border-emerald-500/50 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-envelope text-xl"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h3 class="text-xs font-mono uppercase text-slate-400">Email</h3>
+                        <p class="text-slate-200 group-hover:text-emerald-400 font-medium transition truncate">markanthony.palay@gmail.com</p>
+                    </div>
+                </a>
 
-            <div class="grid md:grid-cols-2 gap-6">
+                <a href="tel:+63XXXXXXXXXX" 
+                class="glow-card bg-slate-900 p-6 rounded-2xl border border-slate-800 flex items-center gap-4 hover:border-emerald-500/50 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-phone text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-mono uppercase text-slate-400">Phone</h3>
+                        <p class="text-slate-200 group-hover:text-emerald-400 font-medium transition">+639366890913</p>
+                    </div>
+                </a>
 
-                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
-                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
-                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
-                        Email
-                    </h3>
-                    <p class="text-slate-300 mt-2">your-email@gmail.com</p>
-                </div>
+                <a href="https://github.com/markanthonypalay" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="glow-card bg-slate-900 p-6 rounded-2xl border border-slate-800 flex items-center gap-4 hover:border-emerald-500/50 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-github text-xl"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h3 class="text-xs font-mono uppercase text-slate-400">GitHub</h3>
+                        <p class="text-slate-200 group-hover:text-emerald-400 font-medium transition truncate">github.com/markanthonypalay</p>
+                    </div>
+                </a>
 
-                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
-                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
-                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
-                        Phone
-                    </h3>
-                    <p class="text-slate-300 mt-2">+63 XXX XXX XXXX</p>
-                </div>
-
-                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
-                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
-                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
-                        GitHub
-                    </h3>
-                    <p class="text-slate-300 mt-2">github.com/yourusername</p>
-                </div>
-
-                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800">
-                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
-                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
-                        LinkedIn
-                    </h3>
-                    <p class="text-slate-300 mt-2">linkedin.com/in/yourprofile</p>
-                </div>
-
-                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 md:col-span-2">
-                    <h3 class="font-semibold text-emerald-400 flex items-center gap-2">
-                        <img src="assets/icons/email.svg" class="w-5 h-5" alt="">
-                        Facebook
-                    </h3>
-                    <p class="text-slate-300 mt-2">facebook.com/yourprofile</p>
-                </div>
-
+                <a href="https://www.linkedin.com/in/mark-anthony-palay-7305252b2/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="glow-card bg-slate-900 p-6 rounded-2xl border border-slate-800 flex items-center gap-4 hover:border-emerald-500/50 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-linkedin-in text-xl"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <h3 class="text-xs font-mono uppercase text-slate-400">LinkedIn</h3>
+                        <p class="text-slate-200 group-hover:text-emerald-400 font-medium transition truncate">linkedin.com/in/mark-anthony-palay-7305252b2/</p>
+                    </div>
+                </a>
             </div>
-
         </div>
-
     </section>
 
-    <script>
-       
-        const texts = [
-            "Web Developer",
-            "Laravel Developer",
-            "Livewire Developer",
-            "Full Stack Developer",
-            "Problem Solver"
-        ];
+    <footer class="border-t border-slate-800/80 py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2026 Mark Anthony Palay. Built with HTML, Tailwind CSS & JavaScript.</p>
+    </footer>
 
-        let count = 0;
-        let index = 0;
-        let currentText = "";
-        let letter = "";
-
-        function type() {
-
-            if (count === texts.length) {
-                count = 0;
-            }
-
-            currentText = texts[count];
-            letter = currentText.slice(0, ++index);
-
-            document.getElementById("typing").textContent = letter;
-
-            if (letter.length === currentText.length) {
-                setTimeout(() => {
-                    index = 0;
-                    count++;
-                }, 1500);
-            }
-
-            setTimeout(type, 120);
-        }
-
-        type();
-
-        const observer = new IntersectionObserver(entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("show");
-                }
-
-            });
-
-        });
-
-        document.querySelectorAll(".fade-up").forEach(el => {
-            observer.observe(el);
-        });
-
-        const skillsObserver = new IntersectionObserver(entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    document.querySelectorAll(".skill-bar").forEach(bar => {
-
-                        bar.style.transition = "width 1.5s ease";
-                        bar.style.width = bar.dataset.width;
-
-                    });
-
-                }
-
-            });
-
-        });
-
-        skillsObserver.observe(document.querySelector("#skills"));
-    </script>
-
+    <button id="back-to-top" class="fixed bottom-6 right-6 p-3 bg-slate-900 border border-slate-700 text-emerald-400 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 hover:bg-emerald-500 hover:text-slate-950">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+    <script src="script.js"></script>
 </body>
 </html>
