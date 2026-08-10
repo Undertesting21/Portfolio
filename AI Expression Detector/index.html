@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Expression Detector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Face-API.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col items-center justify-center p-4">
+
+  <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col items-center">
+    <h1 class="text-2xl font-bold text-emerald-400 mb-2">AI Expression Detector</h1>
+    <p class="text-slate-400 text-sm mb-6 text-center">Allow camera access to analyze facial expressions in real-time.</p>
+
+    <!-- Video Container -->
+    <div class="relative w-full max-w-md aspect-video bg-slate-950 rounded-xl overflow-hidden border border-slate-800 flex items-center justify-center">
+      <video id="video" autoplay muted playsinline class="w-full h-full object-cover -scale-x-100"></video>
+      <div id="loading" class="absolute inset-0 bg-slate-950/90 flex flex-col items-center justify-center gap-3">
+        <div class="w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
+        <span class="text-xs font-mono text-slate-300">Loading AI Models...</span>
+      </div>
+    </div>
+
+    <!-- Output Stats -->
+    <div class="w-full max-w-md mt-6 p-4 bg-slate-950 border border-slate-800 rounded-xl flex justify-between items-center">
+      <span class="text-sm text-slate-400">Dominant Expression:</span>
+      <span id="expression-tag" class="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono text-sm font-semibold rounded-md uppercase">
+        Detecting...
+      </span>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('video');
+    const loading = document.getElementById('loading');
+    const expressionTag = document.getElementById('expression-tag');
+
+    // Load pre-trained models from CDN
+    const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+
+    async function init() {
+      try {
+        await Promise.all([
+          faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+          faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL)
+        ]);
+        
+        loading.innerHTML = '<span class="text-xs font-mono text-slate-300">Starting Camera...</span>';
+        startVideo();
+      } catch (err) {
+        loading.innerHTML = '<span class="text-xs text-rose-400">Failed to load AI models.</span>';
+        console.error(err);
+      }
+    }
+
+    function startVideo() {
+      navigator.mediaDevices.getUserMedia({ video: {} })
+        .then(stream => {
+          video.srcObject = stream;
+          loading.classList.add('hidden');
+        })
+        .catch(err => {
+          loading.innerHTML = '<span class="text-xs text-rose-400">Camera access denied.</span>';
+          console.error(err);
+        });
+    }
+
+    video.addEventListener('play', () => {
+      setInterval(async () => {
+        const detections = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions()).withFaceExpressions();
+        
+        if (detections && detections.expressions) {
+          // Find expression with highest confidence score
+          const expressions = detections.expressions;
+          const dominant = Object.keys(expressions).reduce((a, b) => expressions[a] > expressions[b] ? a : b);
+          const score = Math.round(expressions[dominant] * 100);
+          
+          expressionTag.textContent = `${dominant} (${score}%)`;
+        } else {
+          expressionTag.textContent = "No Face Detected";
+        }
+      }, 200); // Scans 5 times per second
+    });
+
+    init();
+  </script>
+</body>
+</html>
