@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Motorcycle Maintenance Tracker</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+       
+    </head>
+    <body>
+        <div class="min-h-screen bg-slate-900 text-slate-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-white font-sans antialiased overflow-x-hidden">
+
+            <!-- Subtle Background Glows -->
+            <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-emerald-600/10 blur-[140px] pointer-events-none rounded-full"></div>
+            <div class="fixed bottom-0 right-0 w-[500px] h-[500px] bg-emerald-900/10 blur-[160px] pointer-events-none rounded-full"></div>
+
+            <!-- Fixed Top Navigation Header -->
+            <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-lg bg-slate-900/90 border-b border-slate-800/80 shadow-lg">
+                <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 17h14M7 17a2 2 0 100-4 2 2 0 000 4zm10 0a2 2 0 100-4 2 2 0 000 4M6 13l2-5h8l2 5"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-black text-white tracking-tight hidden lg:block">Motorcycle Maintenance Tracker</span>
+                    </a>
+
+                    <div class="flex items-center gap-3">
+                        <a wire:navigate href="mmt-login.html" class="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+                            Sign In
+                        </a>
+                        <a wire:navigate href="mmt-register.html" class="relative group px-5 py-2.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-lg shadow-emerald-600/25 transition-all duration-300 active:scale-95">
+                            Get Started Free
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="relative max-w-5xl mx-auto px-6 pt-32 sm:pt-36 pb-20 text-center z-10">
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1]">
+                    Never miss a service<br class="hidden sm:inline"/> 
+                    <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-500 bg-clip-text text-transparent">
+                        on your motorcycle.
+                    </span>
+                </h1>
+
+                <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    Track maintenance logs, organize parts receipts, set smart mileage alerts, and build a verified service timeline for resale value.
+                </p>
+
+                <!-- CTA Action Group -->
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a wire:navigate href="mmt-register.html" class="w-full sm:w-auto px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-2xl shadow-xl shadow-emerald-500/20 transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2">
+                        <span>Start Tracking Now</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                    <a wire:navigate href="mmt-login.html" class="w-full sm:w-auto px-8 py-4 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-bold rounded-2xl transition-all duration-300 hover:border-slate-600 flex items-center justify-center">
+                        Sign In to Garage
+                    </a>
+                </div>
+
+                <!-- Metric Badges -->
+                <div class="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 border-t border-slate-800/80 max-w-3xl mx-auto">
+                    <div>
+                        <p class="text-2xl font-black text-emerald-400">100%</p>
+                        <p class="text-xs text-slate-500 font-medium mt-1">Digital History</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-emerald-400">Odo / Date</p>
+                        <p class="text-xs text-slate-500 font-medium mt-1">Smart Reminders</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-emerald-400">Unlimited</p>
+                        <p class="text-xs text-slate-500 font-medium mt-1">Bikes in Garage</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl font-black text-emerald-400">Live Logs</p>
+                        <p class="text-xs text-slate-500 font-medium mt-1">Activity Tracking</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="relative z-10 max-w-7xl mx-auto px-6 py-20 border-t border-slate-800/60">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Built for riders, built to last</h2>
+                    <p class="text-slate-400 mt-3 text-lg">Designed specifically for motorbikes, scooter commuters, and garage mechanics.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Card 1: Multi-Bike Garage -->
+                    <div class="group relative bg-slate-800/40 hover:bg-slate-800/70 p-8 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-950/80 border border-emerald-800/50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Multi-Bike Garage</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Manage your whole fleet in one place. Register make, model, displacement, VIN, registration renewal, and current mileage.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Service Logs & Expenses -->
+                    <div class="group relative bg-slate-800/40 hover:bg-slate-800/70 p-8 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-950/80 border border-emerald-800/50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Maintenance & Expenses</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Log labor costs, replace parts, attach mechanic notes, and monitor total ownership expenditure over time.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: Schedules & Reminders -->
+                    <div class="group relative bg-slate-800/40 hover:bg-slate-800/70 p-8 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-950/80 border border-emerald-800/50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Mileage & Time Reminders</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Set up alerts triggered by target odometer milestones (e.g. every 3,000 km) or calendar months for oil changes and tire checks.
+                        </p>
+                    </div>
+
+                    <!-- Card 4: Custom Maintenance Categories -->
+                    <div class="group relative bg-slate-800/40 hover:bg-slate-800/70 p-8 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-950/80 border border-emerald-800/50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Custom Task Preset</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Tailor task types to your bike's exact service manual: chain tension, valve clearances, brake bleed, or air filter swaps.
+                        </p>
+                    </div>
+
+                    <!-- Card 5: Fuel & Mileage Log -->
+                    <div class="group relative bg-slate-800/40 hover:bg-slate-800/70 p-8 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-950/80 border border-emerald-800/50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Fuel Economy Tracking</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Log fill-ups to calculate real-world consumption (km/L or MPG). Spot performance drops before major engine issues arise.
+                        </p>
+                    </div>
+
+                    <!-- Card 6: Audit & Activity Log -->
+                    <div class="group relative bg-slate-800/40 hover:bg-slate-800/70 p-8 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-950/80 border border-emerald-800/50 text-emerald-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Security & Activity Log</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Track modifications, entries, and account updates with complete timestamp histories for accuracy and peace of mind.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Resale Value Hero Banner -->
+            <section class="max-w-7xl mx-auto px-6 py-12">
+                <div class="relative rounded-3xl bg-gradient-to-r from-emerald-900/60 to-slate-800 border border-emerald-500/30 p-8 sm:p-12 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="max-w-xl">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Boost your bike's resale value</h3>
+                        <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+                            A documented maintenance log proves proper upkeep to future buyers anytime you're ready to list your bike.
+                        </p>
+                    </div>
+                    <a wire:navigate href="mmt-register.html" class="whitespace-nowrap px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl shadow-lg transition">
+                        Create Free Garage Account
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="border-t border-slate-800 bg-slate-950 py-8">
+                <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-sm">
+                    <p>&copy; {{ date('Y') }} Motorcycle Maintenance Tracker. All rights reserved.</p>
+                    <div class="flex items-center gap-6">
+                        <a wire:navigate href="mmt-login.html" class="hover:text-emerald-400 transition">Login</a>
+                        <a wire:navigate href="mmt-register.html" class="hover:text-emerald-400 transition">Register</a>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+        
+    </body>
+</html>
